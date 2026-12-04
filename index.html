@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinTeen — Educação Financeira & Cofrinho Inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="device-frame">
+    <div class="device-notch"></div>
+
+    <section id="splash-screen" class="splash-screen">
+      <div class="splash-content">
+        <div class="coin-emblem">
+          <span>R$</span>
+        </div>
+
+        <span class="splash-tag">FINTECH EDUCACIONAL • JOVEM INVESTIDOR</span>
+        <h1 class="splash-logo">Fin<span>Teen</span></h1>
+        <p class="splash-tagline">Domine sua mesada, crie cofrinhos inteligentes e tome decisões de mestre.</p>
+
+        <div class="boot-track">
+          <div class="boot-fill"></div>
+        </div>
+
+        <button id="btn-start" class="btn-splash">
+          Abrir Minha Carteira
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <header class="app-header">
+      <div>
+        <span class="header-kicker">Carteira Simulada</span>
+        <h2 id="header-title" class="header-title">Carteira & Metas</h2>
+      </div>
+
+      <div class="score-pill" title="Score Financeiro">
+        <span class="dot-gold"></span>
+        <strong id="hud-score">100</strong> pts
+      </div>
+    </header>
+
+    <main class="app-viewport">
+
+      <section id="screen-wallet" class="screen active">
+        <div class="balance-card">
+          <span class="bal-kicker">SALDO DISPONÍVEL PARA GUARDAR</span>
+          <h3 id="wallet-balance">R$ 250,00</h3>
+
+          <div class="bal-actions">
+            <button id="btn-add-allowance" class="btn-bal-income">+ Receber Mesada (R$ 100)</button>
+          </div>
+        </div>
+
+        <div class="section-row">
+          <h3>Meus Cofrinhos Inteligentes</h3>
+          <button id="btn-toggle-goal-form" class="btn-mini-add">+ Nova Meta</button>
+        </div>
+
+        <form id="new-goal-form" class="goal-form hidden">
+          <input type="text" id="goal-name-input" placeholder="Nome da meta (ex: Fone Bluetooth)" required maxlength="32">
+          <input type="number" id="goal-target-input" placeholder="Valor alvo em R$ (ex: 300)" min="20" max="5000" required>
+          <button type="submit" class="btn-primary">Criar Cofrinho</button>
+        </form>
+
+        <div id="goals-list" class="goals-list"></div>
+      </section>
+
+      <section id="screen-simulator" class="screen">
+        <div class="sim-hero">
+          <span class="sim-kicker">SIMULADOR DE ESCOLHAS</span>
+          <h3>Impulso vs. Investimento</h3>
+          <p>Veja quanto um pequeno gasto diário ou semanal se transforma ao longo de 12 meses rendendo juros compostos.</p>
+        </div>
+
+        <div class="sim-box">
+          <label class="sim-label">
+            <span>Economia Semanal Simulada:</span>
+            <strong id="sim-weekly-val">R$ 25,00 / semana</strong>
+          </label>
+          <input type="range" id="sim-weekly-slider" min="5" max="150" step="5" value="25" class="sim-slider">
+
+          <div class="sim-results-grid">
+            <div class="sim-res-card spent">
+              <span>Se gastar por impulso (1 ano)</span>
+              <strong id="sim-spent-total">R$ 1.300,00</strong>
+              <small>R$ 0,00 de retorno futuro</small>
+            </div>
+
+            <div class="sim-res-card saved">
+              <span>Guardado + Rendimento (1 ano)</span>
+              <strong id="sim-invested-total">R$ 1.384,50</strong>
+              <small id="sim-yield-bonus">+R$ 84,50 de rendimento</small>
+            </div>
+          </div>
+
+          <button id="btn-commit-saving" class="btn-primary">
+            Aplicar Economia no Saldo (+25 pts)
+          </button>
+        </div>
+      </section>
+
+      <section id="screen-missions" class="screen">
+        <div class="quiz-banner">
+          <span class="quiz-kicker">DESAFIO EDUCAÇÃO FINANCEIRA</span>
+          <h3>Quiz do Jovem Investidor</h3>
+          <p>Acerte cada pergunta para ganhar <strong>+R$ 50,00</strong> de bônus na carteira e <strong>+30 pts</strong>.</p>
+        </div>
+
+        <div id="quiz-list" class="quiz-list"></div>
+      </section>
+
+      <section id="screen-achievements" class="screen">
+        <div class="tier-card">
+          <span class="tier-kicker" id="investor-tier-badge">NÍVEL 1 • POUPADOR INICIANTE</span>
+          <h3 id="investor-tier-title">Guardião da Mesada</h3>
+          <p id="investor-tier-hint">Alcance 200 pontos financeiros para subir de nível.</p>
+
+          <div class="tier-track">
+            <div id="investor-tier-bar" class="tier-fill" style="width: 50%"></div>
+          </div>
+
+          <div class="tier-stats">
+            <div>
+              <strong id="stat-total-saved">R$ 0</strong>
+              <span>Nos Cofrinhos</span>
+            </div>
+            <div>
+              <strong id="stat-goals-done">0</strong>
+              <span>Metas Batidas</span>
+            </div>
+            <div>
+              <strong id="stat-quiz-done">0/3</strong>
+              <span>Desafios</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-row">
+          <h3>Medalhas Financeiras</h3>
+        </div>
+
+        <div id="badges-grid" class="badges-grid"></div>
+      </section>
+
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-screen="screen-wallet" data-title="Carteira & Metas">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+        </svg>
+        <span>Carteira</span>
+      </button>
+
+      <button class="nav-btn" data-screen="screen-simulator" data-title="Simulador Gastos">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+        </svg>
+        <span>Simulador</span>
+      </button>
+
+      <button class="nav-btn" data-screen="screen-missions" data-title="Missões Finanças">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <span>Missões</span>
+      </button>
+
+      <button class="nav-btn" data-screen="screen-achievements" data-title="Conquistas">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+        </svg>
+        <span>Conquistas</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
